@@ -60,4 +60,11 @@ export class TimeoutService {
     private delay(ms: number): Promise<void> {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
+
+    async executeWithCustomTimeout<T>(
+        operation: () => Promise<T>,
+        timeoutMs: number,
+    ): Promise<T> {
+        return Promise.race([operation(), this.createTimeoutPromise(timeoutMs)]);
+    }
 }
