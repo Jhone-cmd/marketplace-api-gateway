@@ -16,8 +16,8 @@ import { FallbackModule } from './common/fallback/fallback.module.js';
 import { TimeoutModule } from './common/timeout/timeout.module.js';
 import { RetryModule } from './common/retry/retry.module.js';
 import { UsersModule } from './users/users.module.js';
-import { UsersProxyController } from './users-proxy/users-proxy.controller.js';
 import { ProductsModule } from './products/products.module.js';
+import { CheckoutModule } from './checkout/checkout.module.js';
 
 @Module({
   imports: [
@@ -56,8 +56,9 @@ import { ProductsModule } from './products/products.module.js';
     RetryModule,
     UsersModule,
     ProductsModule,
+    CheckoutModule,
   ],
-  controllers: [AppController, UsersProxyController],
+  controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: CustomThrottlerGuard }],
 })
 export class AppModule implements NestModule {
