@@ -18,6 +18,7 @@ import { RetryModule } from './common/retry/retry.module.js';
 import { UsersModule } from './users/users.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { CheckoutModule } from './checkout/checkout.module.js';
+import { PaymentsModule } from './payments/payments.module.js';
 
 @Module({
   imports: [
@@ -57,6 +58,7 @@ import { CheckoutModule } from './checkout/checkout.module.js';
     UsersModule,
     ProductsModule,
     CheckoutModule,
+    PaymentsModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: CustomThrottlerGuard }],
