@@ -17,6 +17,7 @@ import { TimeoutModule } from './common/timeout/timeout.module.js';
 import { RetryModule } from './common/retry/retry.module.js';
 import { UsersModule } from './users/users.module.js';
 import { UsersProxyController } from './users-proxy/users-proxy.controller.js';
+import { ProductsModule } from './products/products.module.js';
 
 @Module({
   imports: [
@@ -54,6 +55,7 @@ import { UsersProxyController } from './users-proxy/users-proxy.controller.js';
     TimeoutModule,
     RetryModule,
     UsersModule,
+    ProductsModule,
   ],
   controllers: [AppController, UsersProxyController],
   providers: [AppService, { provide: APP_GUARD, useClass: CustomThrottlerGuard }],
